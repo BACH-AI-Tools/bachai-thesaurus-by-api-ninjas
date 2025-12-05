@@ -1,0 +1,59 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Thesaurus By Api Ninjas",
+    "version": "1.0.0",
+    "description": "RapidAPI: apininjas/thesaurus-by-api-ninjas"
+  },
+  "servers": [
+    {
+      "url": "https://thesaurus-by-api-ninjas.p.rapidapi.com"
+    }
+  ],
+  "paths": {
+    "/v1/thesaurus": {
+      "get": {
+        "summary": "/v1/thesaurus",
+        "description": "API Ninjas Thesaurus API endpoint. Returns a list of synonyms and a list of antonyms for a given word.",
+        "operationId": "/v1/thesaurus",
+        "parameters": [
+          {
+            "name": "word",
+            "in": "query",
+            "required": true,
+            "description": "word to look up.",
+            "schema": {
+              "type": "string",
+              "default": null,
+              "enum": null
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Key"
+      }
+    }
+  },
+  "security": [
+    {
+      "ApiAuth": []
+    }
+  ]
+}
